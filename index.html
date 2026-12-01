@@ -724,7 +724,7 @@ function renderSession(m){
       ${q.expl?`<div style="margin-top:8px">${esc(q.expl)}</div>`:imported?'<div class="muted small" style="margin-top:8px">No explanation is available for imported questions (explanations were written for the embedded question bank).</div>':''}
       ${whyItems?`<div style="margin-top:8px;font-weight:600">Why the other options are wrong</div><ul class="whylist">${whyItems}</ul>`:''}
       <div class="small muted" style="margin-top:6px">You can change your answer at any time; your latest choice determines correctness.</div></div>
-      ${q.rationale?`<details class="rat"><summary>Detailed rationale &amp; references</summary><div class="body"><p>${esc(q.rationale)}</p>
+      ${q.rationale?`<details class="rat" open><summary>Detailed rationale &amp; references</summary><div class="body"><p>${esc(q.rationale)}</p>
         ${(q.refs||[]).length?`<div class="flabel">References</div><ul class="small">${q.refs.map(r=>`<li>${esc(REFS[r]||r)}</li>`).join('')}</ul><div class="small muted">Edition and page numbers are intentionally not given because they could not be verified here.</div>`:''}</div></details>`:''}`;
   }
   const g=GROUP_OF[qid];
@@ -1017,7 +1017,7 @@ function qItem(q){
      ${(q.flags||[]).map(fl=>`<div class="flag" style="margin-top:6px"><b>⚑</b> ${esc(fl.m)}</div>`).join('')}
      ${q.expl?`<p style="margin:8px 0 4px"><b>Explanation:</b> ${esc(q.expl)}</p>`:''}
      ${q.why&&Object.keys(q.why).length?`<ul class="whylist small">${Object.entries(q.why).map(([i,w])=>`<li><b>${esc(q.choices[+i]?q.choices[+i].label:'?')}.</b> ${esc(w)}</li>`).join('')}</ul>`:''}
-     ${q.rationale?`<details class="rat"><summary>Detailed rationale &amp; references</summary><div class="body"><p>${esc(q.rationale)}</p><ul class="small">${(q.refs||[]).map(r=>`<li>${esc(REFS[r]||r)}</li>`).join('')}</ul></div></details>`:''}
+     ${q.rationale?`<details class="rat" open><summary>Detailed rationale &amp; references</summary><div class="body"><p>${esc(q.rationale)}</p><ul class="small">${(q.refs||[]).map(r=>`<li>${esc(REFS[r]||r)}</li>`).join('')}</ul></div></details>`:''}
      ${g?`<div class="small muted" style="margin-top:6px">Repeated with: ${g.members.filter(id=>id!==q.id).map(id=>{const o=QMAP[id];return esc(examShort(EXMAP[o.exam])+' #'+o.num+(o.page!=null?' (p. '+o.page+')':'')+'');}).join('; ')}</div>`:''}
    </div>`:''}</div>`;
 }
@@ -1085,6 +1085,7 @@ views.settings=(m)=>{
         <div style="margin-top:6px"><b>v1.4 · Dec 1, 2026</b>
           <ul style="margin:4px 0 8px 18px;padding:0">
             <li>Added a rationale for all 559 questions, shown under "Detailed rationale &amp; references" after you answer. Answer keys were checked against the rationale source and all agree.</li>
+            <li>Rationales now open automatically after you answer (you can still collapse them).</li>
             <li>Added the course reference books to About (Guyton &amp; Hall, Harper's, Gartner &amp; Hiatt, Junqueira, Henry, Robbins, Anderson's Atlas).</li>
           </ul>
           <b>v1.3 · Nov 21, 2026</b>
